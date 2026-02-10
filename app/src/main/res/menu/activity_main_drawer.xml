@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    tools:showIn="navigation_view">
+
+    <group android:checkableBehavior="single">
+        <item
+            android:id="@+id/nav_home"
+            android:icon="@drawable/ic_menu_camera"
+            android:title="@string/menu_home" />
+        <item
+            android:id="@+id/nav_add_adventure"
+            android:icon="@drawable/ic_menu_add_adventure"
+            android:title="@string/menu_add_adventure" />
+        <item
+            android:id="@+id/nav_active_adventures"
+            android:icon="@drawable/ic_menu_adventures"
+            android:title="@string/menu_active_adventures" />
+        <item
+            android:id="@+id/nav_inactive_adventures"
+            android:icon="@drawable/ic_menu_adventures"
+            android:title="@string/menu_inactive_adventures" />
+        <item
+            android:id="@+id/nav_map_active"
+            android:icon="@drawable/ic_menu_map"
+            android:title="@string/menu_map_active" />
+        <item
+            android:id="@+id/nav_map_inactive"
+            android:icon="@drawable/ic_menu_map"
+            android:title="@string/menu_map_inactive" />
+    </group>
+
+    <item android:title="Opciones">
+        <menu>
+            <item
+                android:id="@+id/nav_about"
+                android:icon="@drawable/ic_menu_about"
+                android:title="@string/menu_about" />
+            <item
+                android:id="@+id/nav_exit"
+                android:icon="@drawable/ic_menu_exit"
+                android:title="@string/menu_exit" />
+        </menu>
+    </item>
+</menu>

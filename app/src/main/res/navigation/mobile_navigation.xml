@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/mobile_navigation"
+    app:startDestination="@id/nav_home">
+
+    <!-- ... (los otros fragmentos no cambian) ... -->
+    <fragment
+        android:id="@+id/nav_home"
+        android:name="com.example.primerparcial.ui.home.HomeFragment"
+        android:label="@string/menu_home"
+        tools:layout="@layout/fragment_home" />
+    <fragment
+        android:id="@+id/nav_add_adventure"
+        android:name="com.example.primerparcial.ui.addadventure.AddAdventureFragment"
+        android:label="@string/menu_add_adventure"
+        tools:layout="@layout/fragment_add_adventure" />
+    <fragment
+        android:id="@+id/nav_active_adventures"
+        android:name="com.example.primerparcial.ui.activeadventures.ActiveAdventuresFragment"
+        android:label="@string/menu_active_adventures"
+        tools:layout="@layout/fragment_active_adventures" />
+    <fragment
+        android:id="@+id/nav_inactive_adventures"
+        android:name="com.example.primerparcial.ui.inactiveadventures.InactiveAdventuresFragment"
+        android:label="@string/menu_inactive_adventures"
+        tools:layout="@layout/fragment_inactive_adventures" />
+
+    <!-- Mapa de Activas: le pasa el argumento 'showActive' como 'true' -->
+    <fragment
+        android:id="@+id/nav_map_active"
+        android:name="com.example.primerparcial.ui.map.MapFragment"
+        android:label="@string/menu_map_active"
+        tools:layout="@layout/fragment_map">
+        <argument
+            android:name="showActive"
+            app:argType="boolean"
+            android:defaultValue="true" />
+    </fragment>
+
+    <!-- Mapa de Inactivas: le pasa el argumento 'showActive' como 'false' -->
+    <fragment
+        android:id="@+id/nav_map_inactive"
+        android:name="com.example.primerparcial.ui.map.MapFragment"
+        android:label="@string/menu_map_inactive"
+        tools:layout="@layout/fragment_map">
+        <argument
+            android:name="showActive"
+            app:argType="boolean"
+            android:defaultValue="false" />
+    </fragment>
+
+    <!-- ¡NUEVO! Pantalla "Acerca de" -->
+    <fragment
+        android:id="@+id/nav_about"
+        android:name="com.example.primerparcial.ui.about.AboutFragment"
+        android:label="@string/menu_about"
+        tools:layout="@layout/fragment_about" />
+
+</navigation>

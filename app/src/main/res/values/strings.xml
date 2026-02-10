@@ -1,0 +1,43 @@
+<resources>
+    <string name="app_name">PrimerParcial</string>
+    <string name="navigation_drawer_open">Open navigation drawer</string>
+    <string name="navigation_drawer_close">Close navigation drawer</string>
+    <string name="nav_header_title">Android Studio</string>
+    <string name="nav_header_subtitle">android.studio@android.com</string>
+    <string name="nav_header_desc">Navigation header</string>
+    <string name="action_settings">Settings</string>
+
+    <string name="menu_home">Home</string>
+    <string name="menu_gallery">Gallery</string>
+    <string name="menu_slideshow">Slideshow</string>
+
+    <string name="login_title">Inicio de Sesión</string>
+    <string name="user_hint">Usuario</string>
+    <string name="password_hint">Contraseña</string>
+    <string name="login_button">Ingresar</string>
+
+    <string name="menu_add_adventure">Agregar Aventura</string>
+    <string name="menu_active_adventures">Ver Aventuras Activas</string>
+    <string name="menu_inactive_adventures">Ver Aventuras Inactivas</string>
+    <string name="menu_map_active">Mapa de Aventuras (Activas)</string>
+    <string name="menu_map_inactive">Mapa de Aventuras (Inactivas)</string>
+    <string name="menu_about">Acerca de</string>
+    <string name="menu_exit">Salir</string>
+
+    <string name="home_title">¡Bienvenido a tu Diario de Aventuras!</string>
+    <string name="home_description">Este video te mostrará cómo registrar y revivir cada uno de tus viajes. ¡Presiona play para comenzar!</string>
+    <!-- TODO: Remove or change this placeholder text -->
+    <string name="hello_blank_fragment">Hello blank fragment</string>
+    <!-- Textos para el fragmento Agregar Aventura -->
+    <string name="add_adventure_title">Registrar Nueva Aventura</string>
+    <string name="adventure_name_hint">Nombre del lugar (ej. Pirámide del Sol)</string>
+    <string name="adventure_description_hint">Describe tu experiencia aquí...</string>
+    <string name="button_take_photo">Tomar Foto</string>
+    <string name="button_get_location">Obtener Ubicación Actual</string>
+    <string name="adventure_rating_label">Calificación:</string>
+    <string name="location_placeholder">Ubicación no obtenida</string>
+    <string name="button_save_adventure">Guardar Aventura</string>
+    <string name="permission_denied_camera">Permiso de cámara denegado. No se puede tomar la foto.</string>
+    <string name="permission_denied_location">Permiso de ubicación denegado. No se puede obtener la ubicación.</string>
+    <string name="app_icon_description">Icono de la aplicación en la cabecera del menú</string>
+</resources>

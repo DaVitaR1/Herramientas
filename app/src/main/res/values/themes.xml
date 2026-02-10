@@ -1,0 +1,16 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <style name="Base.Theme.PrimerParcial" parent="Theme.Material3.DayNight.NoActionBar">
+    </style>
+
+    <style name="Theme.PrimerParcial" parent="Base.Theme.PrimerParcial" />
+
+    <style name="Theme.PrimerParcial.NoActionBar">
+        <item name="windowActionBar">false</item>
+        <item name="windowNoTitle">true</item>
+    </style>
+
+    <style name="Theme.PrimerParcial.AppBarOverlay" parent="ThemeOverlay.AppCompat.Dark.ActionBar" />
+
+    <style name="Theme.PrimerParcial.PopupOverlay" parent="ThemeOverlay.AppCompat.Light" />
+
+</resources>
