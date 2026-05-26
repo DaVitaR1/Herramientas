@@ -51,11 +51,28 @@
             android:defaultValue="false" />
     </fragment>
 
-    <!-- ¡NUEVO! Pantalla "Acerca de" -->
     <fragment
         android:id="@+id/nav_about"
         android:name="com.example.primerparcial.ui.about.AboutFragment"
         android:label="@string/menu_about"
         tools:layout="@layout/fragment_about" />
+
+    <fragment
+        android:id="@+id/nav_profile"
+        android:name="com.example.primerparcial.ui.profile.ProfileFragment"
+        android:label="Mi Perfil"
+        tools:layout="@layout/fragment_profile" />
+
+    <fragment
+        android:id="@+id/nav_search_users"
+        android:name="com.example.primerparcial.ui.search.SearchUsersFragment"
+        android:label="Buscar Amigos"
+        tools:layout="@layout/fragment_search_users" />
+
+    <fragment
+        android:id="@+id/nav_user_adventures"
+        android:name="com.example.primerparcial.ui.search.UserAdventuresFragment"
+        android:label="Aventuras"
+        tools:layout="@layout/fragment_user_adventures" />
 
 </navigation>

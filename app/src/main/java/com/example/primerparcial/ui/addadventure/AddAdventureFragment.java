@@ -18,12 +18,15 @@ import androidx.annotation.Nullable;
 import androidx.core.content.ContextCompat;
 import androidx.core.content.FileProvider;
 import androidx.fragment.app.Fragment;
+import androidx.appcompat.app.AlertDialog;
 import androidx.navigation.fragment.NavHostFragment;
 
 import com.bumptech.glide.Glide;
+import com.example.primerparcial.MainActivity;
 import com.example.primerparcial.R;
 import com.example.primerparcial.data.db.DatabaseHelper;
 import com.example.primerparcial.data.model.Adventure;
+import com.example.primerparcial.data.model.User;
 import com.example.primerparcial.databinding.FragmentAddAdventureBinding;
 import com.google.android.gms.location.FusedLocationProviderClient;
 import com.google.android.gms.location.LocationServices;
@@ -93,6 +96,7 @@ public class AddAdventureFragment extends Fragment {
         binding.buttonTakePhoto.setOnClickListener(v -> checkCameraPermissionAndOpenCamera());
         binding.buttonGetLocation.setOnClickListener(v -> checkLocationPermissionAndGetLocation());
         binding.buttonSave.setOnClickListener(v -> saveAdventure());
+        binding.buttonDelete.setOnClickListener(v -> confirmDelete());
 
         return binding.getRoot();
     }
@@ -122,6 +126,7 @@ public class AddAdventureFragment extends Fragment {
         binding.textViewLocation.setText(coordinates);
 
         binding.buttonSave.setText("Guardar Cambios");
+        binding.buttonDelete.setVisibility(android.view.View.VISIBLE);
     }
 
     private void saveAdventure() {
@@ -148,6 +153,8 @@ public class AddAdventureFragment extends Fragment {
         adventure.setLatitude(lastKnownLocation.getLatitude());
         adventure.setLongitude(lastKnownLocation.getLongitude());
         adventure.setIsActive(1);
+        User currentUser = ((MainActivity) requireActivity()).getCurrentUser();
+        if (currentUser != null) adventure.setUserId(currentUser.getId());
 
         if (adventureId == -1) {
             // MODO AGREGAR
@@ -174,6 +181,19 @@ public class AddAdventureFragment extends Fragment {
                 Toast.makeText(getContext(), "Error al actualizar la aventura.", Toast.LENGTH_SHORT).show();
             }
         }
+    }
+
+    private void confirmDelete() {
+        new AlertDialog.Builder(requireContext())
+                .setTitle("Eliminar aventura")
+                .setMessage("¿Estás seguro de que quieres eliminar esta aventura? Esta acción no se puede deshacer.")
+                .setPositiveButton("Eliminar", (d, w) -> {
+                    dbHelper.deleteAdventure(adventureId);
+                    Toast.makeText(getContext(), "Aventura eliminada", Toast.LENGTH_SHORT).show();
+                    NavHostFragment.findNavController(this).navigateUp();
+                })
+                .setNegativeButton("Cancelar", null)
+                .show();
     }
 
     private void checkCameraPermissionAndOpenCamera() {

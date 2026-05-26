@@ -7,56 +7,50 @@ import android.widget.Toast;
 import androidx.appcompat.app.AppCompatActivity;
 
 import com.example.primerparcial.MainActivity;
+import com.example.primerparcial.data.db.DatabaseHelper;
+import com.example.primerparcial.data.model.User;
 import com.example.primerparcial.databinding.ActivityLoginBinding;
+import com.example.primerparcial.ui.register.RegisterActivity;
 import com.google.android.material.snackbar.Snackbar;
 
 public class LoginActivity extends AppCompatActivity {
 
-    // ViewBinding para acceder a las vistas de forma segura
     private ActivityLoginBinding binding;
+    private DatabaseHelper dbHelper;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        // Inflamos el layout usando ViewBinding
         binding = ActivityLoginBinding.inflate(getLayoutInflater());
         setContentView(binding.getRoot());
 
-        // Configuramos el listener para el botón de login
-        binding.buttonLogin.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
-                // Llamamos a la función para validar el acceso
-                validateLogin(view);
-            }
+        dbHelper = new DatabaseHelper(this);
+
+        binding.buttonLogin.setOnClickListener(v -> validateLogin(v));
+
+        binding.textViewGoToRegister.setOnClickListener(v -> {
+            startActivity(new Intent(this, RegisterActivity.class));
         });
     }
 
     private void validateLogin(View view) {
-        // Obtenemos el texto de los campos de usuario y contraseña
-        String username = binding.editTextUser.getText().toString().trim();
+        String email = binding.editTextUser.getText().toString().trim();
         String password = binding.editTextPassword.getText().toString();
 
-        // Verificamos que los campos no estén vacíos
-        if (username.isEmpty() || password.isEmpty()) {
+        if (email.isEmpty() || password.isEmpty()) {
             Snackbar.make(view, "Por favor, completa ambos campos", Snackbar.LENGTH_LONG).show();
             return;
         }
 
-        // Validación simple con las nuevas credenciales
-        if (username.equals("user") && password.equals("123")) {
-            Toast.makeText(LoginActivity.this, "¡Bienvenido!", Toast.LENGTH_SHORT).show();
-
-            // Si el login es correcto, iniciamos la MainActivity
-            Intent intent = new Intent(LoginActivity.this, MainActivity.class);
+        User user = dbHelper.getUserByEmailAndPassword(email, password);
+        if (user != null) {
+            Toast.makeText(this, "¡Bienvenido, " + user.getName() + "!", Toast.LENGTH_SHORT).show();
+            Intent intent = new Intent(this, MainActivity.class);
+            intent.putExtra("USER_ID", user.getId());
             startActivity(intent);
-
-            // Finalizamos LoginActivity para que el usuario no pueda volver con el botón "atrás"
             finish();
         } else {
-            // Si las credenciales son incorrectas, mostramos un error
-            Snackbar.make(view, "Email o contraseña incorrectos", Snackbar.LENGTH_LONG).show();
+            Snackbar.make(view, "Correo o contraseña incorrectos", Snackbar.LENGTH_LONG).show();
         }
     }
 }
-

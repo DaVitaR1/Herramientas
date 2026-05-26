@@ -127,5 +127,23 @@
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@id/text_view_location" />
 
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/button_delete"
+            style="?attr/materialButtonOutlinedStyle"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:layout_marginBottom="16dp"
+            android:padding="12dp"
+            android:text="Eliminar aventura"
+            android:textColor="#B00020"
+            app:icon="@drawable/ic_delete"
+            app:iconTint="#B00020"
+            app:strokeColor="#B00020"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/button_save"
+            android:visibility="gone" />
+
     </androidx.constraintlayout.widget.ConstraintLayout>
 </ScrollView>

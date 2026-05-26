@@ -41,6 +41,17 @@
             </intent-filter>
         </activity>
 
+        <!-- Actividad de Registro -->
+        <activity
+            android:name=".ui.register.RegisterActivity"
+            android:exported="false" />
+
+        <!-- Panel de Administración -->
+        <activity
+            android:name=".ui.admin.AdminActivity"
+            android:exported="false"
+            android:label="Panel de Administración" />
+
         <!-- Actividad Principal (Contenedor del menú y los fragmentos) -->
         <activity
             android:name=".MainActivity"

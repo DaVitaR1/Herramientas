@@ -58,7 +58,7 @@
             android:layout_marginTop="4dp"
             android:textAppearance="@style/TextAppearance.Material3.BodyMedium"
             android:textColor="?android:attr/textColorSecondary"
-            app:drawableStartCompat="@drawable/ic_menu_camera"
+            app:drawableStartCompat="@drawable/ic_calendar"
             android:drawablePadding="8dp"
             app:layout_constraintEnd_toEndOf="@id/item_title"
             app:layout_constraintStart_toStartOf="@id/item_title"

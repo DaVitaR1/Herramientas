@@ -9,9 +9,10 @@ public class Adventure {
     private double latitude;
     private double longitude;
     private float rating;
-    private int isActive; // 1 para activo, 0 para inactivo
+    private int isActive;
+    private int userId;
+    private transient String ownerName;
 
-    // Constructor vacío
     public Adventure() {
     }
 
@@ -87,4 +88,10 @@ public class Adventure {
     public void setIsActive(int isActive) {
         this.isActive = isActive;
     }
+
+    public int getUserId() { return userId; }
+    public void setUserId(int userId) { this.userId = userId; }
+
+    public String getOwnerName() { return ownerName; }
+    public void setOwnerName(String ownerName) { this.ownerName = ownerName; }
 }
